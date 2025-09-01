@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+
+  <!-- Vocabularies -->
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml">
+    <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Capabilities.V1.xml">
+    <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities"/>
+  </edmx:Reference>
+
+  <!-- Verwijs naar jouw service metadata + include het namespace -->
+  <edmx:Reference Uri="/sap/opu/odata/sap/Z_073_GW_MOVEMENT_SRV/$metadata">
+    <edmx:Include Namespace="Z_073_GW_MOVEMENT_SRV"/>
+  </edmx:Reference>
+
+  <edmx:DataServices>
+    <Schema xmlns="http://docs.oasis-open.org/odata/ns/edm" Namespace="Z_073_GW_MOVEMENT_SRV_Annotations">
+
+      <!-- ===== EntityType: Movement ===== -->
+      <Annotations Target="Z_073_GW_MOVEMENT_SRV.Movement">
+
+        <!-- Header / titel -->
+        <Annotation Term="UI.HeaderInfo">
+          <Record>
+            <PropertyValue Property="TypeName"       String="{@i18n>TypeName.Movement}"/>
+            <PropertyValue Property="TypeNamePlural" String="{@i18n>TypeNamePlural.Movement}"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="Id"/>
+              </Record>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+
+        <!-- Filters (bovenaan) -->
+        <Annotation Term="UI.SelectionFields">
+          <Collection>
+            <PropertyPath>Id</PropertyPath>
+            <PropertyPath>Type</PropertyPath>
+            <PropertyPath>MovDate</PropertyPath>
+          </Collection>
+        </Annotation>
+
+        <!-- Kolommen in List Report -->
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="{@i18n>list.column.Id}"/>
+              <PropertyValue Property="Value" Path="Id"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="{@i18n>list.column.Type}"/>
+              <PropertyValue Property="Value" Path="Type"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="{@i18n>list.column.Location}"/>
+              <PropertyValue Property="Value" Path="Location"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="{@i18n>list.column.MovDate}"/>
+              <PropertyValue Property="Value" Path="MovDate"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="{@i18n>list.column.Finished}"/>
+              <PropertyValue Property="Value" Path="Finished"/>
+            </Record>
+          </Collection>
+        </Annotation>
+
+        <!-- Object Page: sectie + velden -->
+        <Annotation Term="UI.Facets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Label"  String="{@i18n>facet.General}"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.Identification"/>
+            </Record>
+          </Collection>
+        </Annotation>
+
+        <Annotation Term="UI.Identification">
+          <Collection>
+            <Record Type="UI.DataField"><PropertyValue Property="Label" String="{@i18n>obj.field.Id}"/><PropertyValue Property="Value" Path="Id"/></Record>
+            <Record Type="UI.DataField"><PropertyValue Property="Label" String="{@i18n>obj.field.Type}"/><PropertyValue Property="Value" Path="Type"/></Record>
+            <Record Type="UI.DataField"><PropertyValue Property="Label" String="{@i18n>obj.field.Location}"/><PropertyValue Property="Value" Path="Location"/></Record>
+            <Record Type="UI.DataField"><PropertyValue Property="Label" String="{@i18n>obj.field.MovDate}"/><PropertyValue Property="Value" Path="MovDate"/></Record>
+            <Record Type="UI.DataField"><PropertyValue Property="Label" String="{@i18n>obj.field.Partner}"/><PropertyValue Property="Value" Path="Partner"/></Record>
+            <Record Type="UI.DataField"><PropertyValue Property="Label" String="{@i18n>obj.field.MaxTemp}"/><PropertyValue Property="Value" Path="MaxTemp"/></Record>
+            <Record Type="UI.DataField"><PropertyValue Property="Label" String="{@i18n>obj.field.InternalNote}"/><PropertyValue Property="Value" Path="InternalNote"/></Record>
+            <Record Type="UI.DataField"><PropertyValue Property="Label" String="{@i18n>obj.field.Finished}"/><PropertyValue Property="Value" Path="Finished"/></Record>
+            <Record Type="UI.DataField"><PropertyValue Property="Label" String="{@i18n>obj.field.CheckedSignature}"/><PropertyValue Property="Value" Path="CheckedSignature"/></Record>
+            <Record Type="UI.DataField"><PropertyValue Property="Label" String="{@i18n>obj.field.ChgDate}"/><PropertyValue Property="Value" Path="ChgDate"/></Record>
+            <Record Type="UI.DataField"><PropertyValue Property="Label" String="{@i18n>obj.field.ChgUser}"/><PropertyValue Property="Value" Path="ChgUser"/></Record>
+          </Collection>
+        </Annotation>
+
+      </Annotations>
+
+      <!-- ===== Capabilities op EntitySet ===== -->
+     <Annotations Target="Z_073_GW_MOVEMENT_SRV.Z_073_GW_MOVEMENT_SRV_Entities/MovementSet">
+        <Annotation Term="Capabilities.InsertRestrictions"><Record><PropertyValue Property="Insertable" Bool="true"/></Record></Annotation>
+        <Annotation Term="Capabilities.UpdateRestrictions"><Record><PropertyValue Property="Updatable" Bool="true"/></Record></Annotation>
+        <Annotation Term="Capabilities.DeleteRestrictions"><Record><PropertyValue Property="Deletable" Bool="true"/></Record></Annotation>
+      </Annotations>
+
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

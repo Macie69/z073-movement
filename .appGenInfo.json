@@ -1,0 +1,29 @@
+{
+  "generationParameters": {
+    "generationDate": "Mon Sep 01 2025 17:08:49 GMT+0000 (Coordinated Universal Time)",
+    "generatorPlatform": "SAP Business Application Studio",
+    "serviceType": "SAP System (ABAP On-Premise)",
+    "metadataFilename": "",
+    "serviceUrl": "https://a03z.ucc.ovgu.de/sap/opu/odata/sap/Z_073_GW_MOVEMENT_SRV",
+    "appName": "movement",
+    "appTitle": "Movements",
+    "appDescription": "An SAP Fiori application.",
+    "appNamespace": "com.ucc.z073",
+    "ui5Theme": "sap_fiori_3",
+    "ui5Version": "1.84.18",
+    "enableCodeAssist": false,
+    "enableEslint": false,
+    "enableTypeScript": false,
+    "showMockDataInfo": true,
+    "generatorVersion": "1.18.6",
+    "template": "List Report Page V2",
+    "generatorName": "SAP Fiori Application Generator",
+    "entityRelatedConfig": [
+      {
+        "type": "Main Entity",
+        "value": "MovementSet"
+      }
+    ],
+    "launchText": "To launch the generated application, run the following from the generated application root folder:\n\n```\n    npm start\n```"
+  }
+}
